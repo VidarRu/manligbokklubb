@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medlemmar – Den manliga bokcirkeln</title>
+  <meta name="description" content="Den manliga bokcirkeln – av män, om män, för män.">
+  <link rel="icon" href="bilder/webb/logga/affisch-nuvarande.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Reenie+Beanie&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sida="medlemmar">
+  <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+  <header class="sidhuvud">
+    <a class="sidhuvud__namn" href="index.html">Den manliga bokcirkeln</a>
+    <nav class="meny" aria-label="Huvudmeny">
+      <a href="index.html" data-sida="start">Start</a>
+      <a href="lasta-bocker.html" data-sida="lasta">Lästa böcker</a>
+      <a href="medlemmar.html" data-sida="medlemmar">Medlemmar</a>
+    </nav>
+  </header>
+
+  <main id="innehall" class="medlemmar">
+    <header class="sidrubrik">
+      <h1>Medlemmar</h1>
+      <p>Männen bakom åsikterna.</p>
+    </header>
+    <div class="medlemslista"></div>
+    <p class="medlemmar__uppmaning">Saknas du här? Skicka en bild och tre rader om dig själv till cirkelledaren, så hamnar du på väggen.</p>
+  </main>
+
+  <footer class="sidfot">
+    <p>Den manliga bokcirkeln, sedan hösten 2022. Av män, om män, för män.</p>
+    <p class="sidfot__skamt">Inga kvinnor har skadats under läsningen. Däremot ett antal levrar.</p>
+  </footer>
+
+  <dialog class="ljusbord" aria-label="Förstorad bild">
+    <button class="ljusbord__stang" type="button" aria-label="Stäng">×</button>
+    <div class="ljusbord__innehall"></div>
+  </dialog>
+
+  <script src="js/innehall.js"></script>
+  <script src="js/betyg.js"></script>
+  <script src="js/logik.js"></script>
+  <script src="js/rekvisita.js"></script>
+  <script src="js/sida.js"></script>
+</body>
+</html>

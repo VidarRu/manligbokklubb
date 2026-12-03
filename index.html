@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Den manliga bokcirkeln</title>
+  <meta name="description" content="Den manliga bokcirkeln – av män, om män, för män.">
+  <link rel="icon" href="bilder/webb/logga/affisch-nuvarande.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Reenie+Beanie&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sida="start">
+  <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+  <header class="sidhuvud">
+    <a class="sidhuvud__namn" href="index.html">Den manliga bokcirkeln</a>
+    <nav class="meny" aria-label="Huvudmeny">
+      <a href="index.html" data-sida="start">Start</a>
+      <a href="lasta-bocker.html" data-sida="lasta">Lästa böcker</a>
+      <a href="medlemmar.html" data-sida="medlemmar">Medlemmar</a>
+    </nav>
+  </header>
+
+  <main id="innehall">
+    <section class="intro" aria-labelledby="klubbnamn">
+      <div class="intro__ljus" aria-hidden="true"></div>
+      <h1 id="klubbnamn" class="intro__namn">Den manliga bokcirkeln</h1>
+      <p class="motto" aria-label="Av män, om män, för män.">
+        <span class="motto__ord motto__ord--vanster" aria-hidden="true">av män,</span>
+        <span class="motto__ord motto__ord--mitten" aria-hidden="true">om män,</span>
+        <span class="motto__ord motto__ord--hoger" aria-hidden="true">för män.</span>
+      </p>
+      <p class="intro__under">En bokcirkel där männen läser böcker av män om män, och sedan pratar om dem. Ibland om känslor.</p>
+      <a class="intro__ner" href="#nasta-traff">Nästa träff</a>
+    </section>
+
+    <section id="nasta-traff" class="traff" aria-labelledby="traff-rubrik">
+      <div class="traff__kort">
+        <h2 id="traff-rubrik" class="traff__rubrik">Nästa träff</h2>
+        <div class="traff__innehall"></div>
+      </div>
+    </section>
+
+    <section class="hylla-sektion" aria-labelledby="sasong-rubrik">
+      <h2 id="sasong-rubrik" class="sektion-rubrik"></h2>
+      <div class="hylla"></div>
+      <p class="hylla__lank"><a href="lasta-bocker.html">Allt vi läst sedan 2022</a></p>
+    </section>
+
+    <section class="bord-sektion" aria-labelledby="bord-rubrik">
+      <h2 id="bord-rubrik" class="sektion-rubrik">Från bordet</h2>
+      <p class="sektion-ingress">Det som blir kvar efter en träff: kaffe, snus, aska och bilder ingen bad om. Klicka på en polaroid för att se den större.</p>
+      <div class="bordet"></div>
+    </section>
+
+    <section class="media" aria-labelledby="media-rubrik">
+      <h2 id="media-rubrik" class="sektion-rubrik">Hymnen och trailern</h2>
+      <div class="media__par">
+        <figure class="hymn">
+          <button class="hymn__skiva" type="button" aria-label="Spela klubbens hymn">
+            <span class="hymn__etikett">Boys' Bookclub</span>
+          </button>
+          <figcaption>Klubbens hymn. <span class="hymn__status">Tryck på skivan.</span></figcaption>
+          <audio class="hymn__ljud" preload="none"></audio>
+        </figure>
+        <figure class="trailer">
+          <button class="trailer__fasad" type="button" aria-label="Spela trailern från YouTube">
+            <img src="bilder/webb/logga/bok.jpg" alt="" loading="lazy">
+            <span class="trailer__play" aria-hidden="true"></span>
+          </button>
+          <figcaption>Trailern. Videon laddas från YouTube först när du trycker.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sidfot">
+    <p>Den manliga bokcirkeln, sedan hösten 2022. Av män, om män, för män.</p>
+    <p class="sidfot__skamt">Inga kvinnor har skadats under läsningen. Däremot ett antal levrar.</p>
+  </footer>
+
+  <dialog class="ljusbord" aria-label="Förstorad bild">
+    <button class="ljusbord__stang" type="button" aria-label="Stäng">×</button>
+    <div class="ljusbord__innehall"></div>
+  </dialog>
+
+  <script src="js/innehall.js"></script>
+  <script src="js/betyg.js"></script>
+  <script src="js/logik.js"></script>
+  <script src="js/rekvisita.js"></script>
+  <script src="js/sida.js"></script>
+</body>
+</html>

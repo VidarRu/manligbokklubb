@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Den manliga bokcirkeln – rökrum, humidor och whiskybar
+   ========================================================================== */
+
+:root {
+  --humidor: #17110c;      /* väggarna i mörkret */
+  --mahogny: #2b1a12;      /* boaseringen */
+  --mahogny-ljus: #3b2519;
+  --oxblod: #6b2a1c;       /* läderfåtöljerna */
+  --massing: #c19a55;      /* beslag och lampor */
+  --massing-mork: #8a6a35;
+  --papper: #e8dcc0;       /* tobakspapper */
+  --rok: #a39580;          /* dämpad text */
+  --black: #2a2018;
+
+  --rubrik: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --brod: "Spectral", Georgia, "Times New Roman", serif;
+  --hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+
+  --matt: min(68rem, 100% - 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(60rem 30rem at 15% -5%, rgba(222, 160, 80, .13), transparent 70%),
+    radial-gradient(50rem 30rem at 90% 10%, rgba(222, 160, 80, .08), transparent 70%),
+    var(--humidor);
+  color: var(--papper);
+  font: 400 1.125rem/1.7 var(--brod);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+
+a { color: var(--massing); text-underline-offset: .2em; }
+a:hover { color: #e2bf7c; }
+
+:focus-visible { outline: 2px solid var(--massing); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--rubrik); font-weight: 700; line-height: 1.1; margin: 0; }
+
+.hoppa {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--massing); color: var(--humidor); padding: .5rem 1rem;
+}
+.hoppa:focus { top: 1rem; }
+
+/* ---------- sidhuvud ---------- */
+
+.sidhuvud {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem max(1.25rem, (100% - 68rem) / 2);
+  background: rgba(23, 17, 12, .92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(193, 154, 85, .35);
+}
+.sidhuvud__namn {
+  font-family: var(--rubrik); font-style: italic; font-weight: 600; font-size: 1.15rem;
+  color: var(--papper); text-decoration: none;
+}
+.meny { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.meny a { color: var(--rok); text-decoration: none; font-size: 1rem; padding: .25rem 0; border-bottom: 1px solid transparent; }
+.meny a:hover { color: var(--papper); }
+.meny a[aria-current="page"] { color: var(--massing); border-bottom-color: var(--massing); }
+
+@media (max-width: 34rem) {
+  .sidhuvud { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .meny { gap: 1rem; }
+}
+
+/* ---------- intro: knytnävshälsningen ---------- */
+
+.intro {
+  position: relative; overflow: hidden;
+  min-height: calc(100svh - 3.5rem);
+  display: grid; place-content: center; justify-items: center; text-align: center;
+  padding: 4rem 1.25rem 6rem;
+  background:
+    radial-gradient(ellipse 40% 55% at 50% 0%, rgba(255, 196, 110, .22), transparent 70%),
+    linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, .5)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 22%),
+    var(--mahogny);
+  border-bottom: 6px double var(--massing-mork);
+}
+.intro__ljus {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, rgba(255, 220, 150, .55), transparent 40%);
+  opacity: 0;
+  animation: blixt .7s ease-out .98s both;
+}
+.intro__namn {
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 500; font-style: italic;
+  letter-spacing: .04em; color: var(--massing);
+  padding: .4rem 1.6rem; border: 1px solid var(--massing-mork); border-radius: 2px;
+  background: linear-gradient(180deg, rgba(193,154,85,.08), rgba(193,154,85,.02));
+  animation: tand .9s ease-out .1s both;
+}
+.motto {
+  margin: 2.5rem 0 1.5rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  column-gap: .35em;
+  font-family: var(--rubrik); font-weight: 900; line-height: .95;
+  font-size: clamp(3rem, 6.6vw, 6.6rem);
+  font-variation-settings: "opsz" 96;
+  color: var(--papper);
+  text-shadow: 0 .04em 0 #000, 0 0 .5em rgba(0,0,0,.6);
+  animation: skaka .45s cubic-bezier(.36,.07,.19,.97) .98s both;
+}
+.motto__ord { display: inline-block; white-space: nowrap; }
+.motto__ord--mitten { color: var(--massing); font-style: italic; font-weight: 700; }
+.motto__ord--vanster { animation: slag-vanster 1.15s linear .15s both; }
+.motto__ord--hoger   { animation: slag-hoger 1.15s linear .15s both; }
+.motto__ord--mitten  { animation: small .5s cubic-bezier(.2, 1.6, .4, 1) .98s both; }
+
+.intro__under {
+  max-width: 34rem; margin: 0 0 2.5rem; color: var(--rok); font-style: italic;
+  animation: tand .8s ease-out 1.6s both;
+}
+.intro__ner {
+  font-family: var(--hand); font-size: 1.7rem; color: var(--papper); text-decoration: none;
+  animation: tand .8s ease-out 1.9s both;
+}
+.intro__ner::after { content: ""; display: block; width: 1px; height: 2.5rem; margin: .4rem auto 0; background: var(--massing); }
+
+/* Knogarna: accelererar in, möts i mitten (72 %), studsar isär till sin plats. */
+@keyframes slag-vanster {
+  0%   { transform: translateX(-90vw) rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .8, .2); }
+  72%  { transform: translateX(1.85em) rotate(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  100% { transform: none; }
+}
+@keyframes slag-hoger {
+  0%   { transform: translateX(90vw) rotate(8deg); animation-timing-function: cubic-bezier(.5, 0, .8, .2); }
+  72%  { transform: translateX(-1.85em) rotate(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  100% { transform: none; }
+}
+@keyframes small { from { opacity: 0; transform: scale(2.6); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes skaka {
+  10%, 90% { transform: translate(-2px, 1px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 50%, 70% { transform: translate(-7px, 2px); }
+  40%, 60% { transform: translate(7px, -1px); }
+}
+@keyframes blixt { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tand { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro *, .motto, .motto__ord { animation: none !important; }
+}
+
+/* ---------- sektioner ---------- */
+
+main > section { padding: 5rem 0; }
+.sektion-rubrik {
+  width: var(--matt); margin: 0 auto .5rem;
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+}
+.sektion-ingress { width: var(--matt); margin: 0 auto 2rem; color: var(--rok); max-width: 40rem; margin-left: max(1.25rem, (100% - 68rem) / 2); }
+
+/* ---------- nästa träff: menykortet ---------- */
+
+.traff { padding-top: 4rem; }
+.traff__kort {
+  width: min(46rem, 100% - 2.5rem); margin: 0 auto;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(120, 80, 30, .12), transparent 40%),
+    var(--papper);
+  color: var(--black);
+  padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+  border: 1px solid #b89c62;
+  outline: 6px double var(--massing);
+  outline-offset: -14px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.3);
+  transform: rotate(-.6deg);
+}
+.traff__rubrik { font-size: 1.15rem; font-style: italic; font-weight: 500; color: var(--oxblod); text-align: center; margin-bottom: 1.5rem; }
+.traff__innehall { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.traff__omslag { width: clamp(7.5rem, 22vw, 11rem); transform: rotate(-3deg); box-shadow: 6px 10px 18px rgba(0,0,0,.45); }
+.traff__info p { margin: 0; }
+.traff__datum { display: grid; font-family: var(--rubrik); line-height: 1; margin-bottom: 1rem !important; }
+.traff__veckodag { font-style: italic; font-size: 1.3rem; color: var(--oxblod); }
+.traff__dag { font-size: clamp(4.5rem, 12vw, 6.5rem); font-weight: 900; }
+.traff__manad { font-size: 1.35rem; font-weight: 600; }
+.traff__datum--spikas { font-size: 2rem; font-weight: 800; }
+.traff__bok { display: grid; margin-bottom: .5rem !important; }
+.traff__titel { font-family: var(--rubrik); font-size: 1.8rem; font-weight: 700; font-style: italic; }
+.traff__forf { color: #5a4a3a; }
+.traff__plats { color: #5a4a3a; font-size: 1rem; }
+.traff__nedrakning {
+  display: inline-block; margin: .75rem 0 1rem !important;
+  font-family: var(--hand); font-size: 2.2rem; line-height: 1; color: #9c2a19; transform: rotate(-4deg);
+}
+.traff .knapp { margin-top: .25rem; }
+
+@media (max-width: 34rem) {
+  .traff__innehall { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+
+/* ---------- knappar ---------- */
+
+.knapp {
+  display: inline-block; padding: .55rem 1.1rem;
+  font: 600 .95rem/1.2 var(--brod); color: var(--papper); text-decoration: none;
+  background: linear-gradient(180deg, #7a3322, var(--oxblod));
+  border: 1px solid #3d140b; border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 4px rgba(0,0,0,.4);
+}
+.knapp:hover { color: #fff; background: linear-gradient(180deg, #8a3b28, #74301f); }
+
+/* ---------- säsongens böcker: bokhyllan ---------- */
+
+.hylla {
+  width: var(--matt); margin: 2rem auto 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1rem 2.5rem;
+  padding: 2rem 2rem 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55), transparent 30%),
+    var(--mahogny);
+  box-shadow: inset 0 0 40px rgba(0,0,0,.7);
+  border: 10px solid #24160f;
+  border-bottom: 0;
+  position: relative;
+}
+.hylla::after {
+  content: ""; position: absolute; left: -10px; right: -10px; bottom: -22px; height: 22px;
+  background: linear-gradient(180deg, #5a3a26, #2e1d13);
+  box-shadow: 0 14px 20px rgba(0,0,0,.6);
+}
+.hylla__bok { margin: 0; width: clamp(8rem, 18vw, 10.5rem); transform: rotate(var(--luta, 0deg)); transform-origin: bottom center; }
+.hylla__bok .omslag { box-shadow: 4px 0 10px rgba(0,0,0,.6); }
+.hylla__bok figcaption { display: grid; padding: .6rem 0 .8rem; text-align: center; }
+.hylla__titel { font-family: var(--rubrik); font-style: italic; font-weight: 600; }
+.hylla__forf { font-size: .9rem; color: var(--rok); }
+.hylla__tom { color: var(--rok); font-style: italic; padding-bottom: 2rem; }
+.hylla__lank { width: var(--matt); margin: 3rem auto 0; text-align: center; }
+
+/* ---------- omslag och läderband ---------- */
+
+.omslag img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.laderomslag {
+  aspect-ratio: 2 / 3; width: 100%;
+  display: grid; align-content: center; gap: .5rem; padding: 1rem; text-align: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.12), transparent 50%),
+    linear-gradient(90deg, rgba(0,0,0,.4) 0 6%, transparent 6% 94%, rgba(0,0,0,.3) 94%),
+    var(--oxblod);
+  border: 1px solid #3d140b;
+  color: var(--massing);
+}
+.laderomslag__titel { font-family: var(--rubrik); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.laderomslag__forf { font-size: .8rem; color: #d9c08c; }
+
+/* ---------- träbordet ---------- */
+
+.bord-sektion { padding-bottom: 6rem; }
+.bordet {
+  position: relative;
+  width: min(80rem, 100% - 1.5rem); margin: 0 auto;
+  height: clamp(48rem, 76vw, 68rem);
+  border-radius: 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .03 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 3px, transparent 3px 24%),
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(255,220,170,.035) 7px 9px),
+    linear-gradient(100deg, #4a2d1b, #5e3a22 30%, #3f2616 55%, #553420 80%, #3b2415);
+  box-shadow:
+    inset 0 0 120px rgba(0,0,0,.75),
+    inset 0 0 0 10px #2a190f,
+    0 40px 80px -30px #000;
+  overflow: hidden;
+}
+/* Repor och en brännmärkt fläck. */
+.bordet::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(17deg, transparent 49.8%, rgba(255,230,190,.12) 50%, transparent 50.2%) 10% 20% / 40% 30% no-repeat,
+    linear-gradient(-8deg, transparent 49.8%, rgba(255,230,190,.1) 50%, transparent 50.2%) 70% 70% / 35% 20% no-repeat,
+    radial-gradient(ellipse 4% 2.5% at 62% 46%, rgba(0,0,0,.6), transparent);
+}
+.ring {
+  position: absolute; width: var(--storlek); height: var(--storlek); border-radius: 50%;
+  border: 3px solid rgba(70, 35, 12, .55); border-left-color: rgba(70,35,12,.25);
+  box-shadow: 0 0 6px rgba(70,35,12,.4);
+  transform: translate(-50%, -50%) rotate(40deg);
+}
+.rekvisita { position: absolute; transform: rotate(var(--vrid)); pointer-events: none; }
+.rekvisita svg { width: 100%; height: auto; overflow: visible; }
+.rekvisita--kaffekopp { width: clamp(7rem, 13vw, 11rem); }
+.rekvisita--snus { width: clamp(4rem, 7vw, 6rem); }
+.rekvisita--askfat { width: clamp(10rem, 19vw, 17rem); }
+.rekvisita--whisky { width: clamp(6.5rem, 11vw, 9.5rem); }
+.rekvisita--tandstickor { width: clamp(4.5rem, 8vw, 6.5rem); }
+.rekvisita .glod { animation: glod 3.5s ease-in-out infinite; }
+@keyframes glod { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .rekvisita .glod { animation: none; } }
+
+/* ---------- polaroider ---------- */
+
+.polaroid {
+  display: block; padding: .6rem .6rem 0; margin: 0;
+  background: #f4efe4; color: #2b2b2b;
+  border: 0; border-radius: 2px; cursor: zoom-in; font: inherit; text-align: center;
+  box-shadow: 0 1px 1px rgba(0,0,0,.3), 0 10px 24px rgba(0,0,0,.55);
+  transform: rotate(var(--vrid, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.polaroid:hover, .polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 2px 2px rgba(0,0,0,.3), 0 26px 40px rgba(0,0,0,.6);
+  z-index: 200 !important;
+}
+.polaroid__bild { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: #222; }
+.polaroid__bild img, .polaroid__bild video { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15) contrast(1.05) saturate(.9); }
+.polaroid__text { display: block; padding: .3rem .2rem .5rem; font-family: var(--hand); font-size: 1.35rem; line-height: 1.05; min-height: 2.6rem; }
+.polaroid--video .polaroid__bild::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; margin: -1.6rem 0 0 -1.6rem;
+  border-radius: 50%; background: rgba(23,17,12,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5l9 5-9 5z' fill='%23e8dcc0'/%3E%3C/svg%3E") center / 55% no-repeat;
+  border: 1px solid var(--massing);
+}
+.polaroid--bord { position: absolute; width: clamp(8.5rem, 13vw, 11.5rem); }
+
+/* Mobil: bordet blir en smal hög i två kolumner. */
+@media (max-width: 44rem) {
+  .bordet {
+    height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; padding: 2rem 1rem;
+  }
+  .polaroid--bord { position: relative; left: auto !important; top: auto !important; width: 100%; }
+  .rekvisita { opacity: .9; }
+  .rekvisita--snus--2, .rekvisita--kaffekopp--2, .ring { display: none; }
+}
+
+/* ---------- hymnen och trailern ---------- */
+
+.media__par {
+  width: var(--matt); margin: 2rem auto 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; align-items: center;
+}
+.media figure { margin: 0; }
+.media figcaption { margin-top: 1rem; color: var(--rok); font-size: 1rem; text-align: center; }
+.hymn { text-align: center; }
+.hymn__skiva {
+  width: min(17rem, 100%); aspect-ratio: 1; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
+  display: grid; place-items: center; margin: 0 auto;
+  background:
+    radial-gradient(circle, var(--humidor) 0 3%, transparent 3.5%),
+    radial-gradient(circle, var(--oxblod) 0 30%, transparent 30.5%),
+    repeating-radial-gradient(circle, #141414 0 2px, #1f1f1f 2px 4px),
+    #111;
+  box-shadow: 0 20px 40px rgba(0,0,0,.6), inset 0 0 0 2px #000;
+  position: relative;
+}
+.hymn__skiva::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,.08) 25%, transparent 30% 70%, rgba(255,255,255,.06) 75%, transparent 80%);
+}
+.hymn__etikett {
+  font-family: var(--rubrik); font-style: italic; font-size: .95rem; color: var(--massing);
+  transform: translateY(2.2rem);
+}
+.hymn__skiva.spelar { animation: snurra 1.8s linear infinite; }
+@keyframes snurra { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hymn__skiva.spelar { animation: none; } }
+
+.trailer__fasad, .trailer__ram {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
+  background: #000; overflow: hidden;
+  outline: 1px solid var(--massing-mork); outline-offset: 6px;
+}
+.trailer__fasad img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity .2s; }
+.trailer__fasad:hover img { opacity: .9; }
+.trailer__play {
+  position: absolute; left: 50%; top: 50%; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem;
+  border-radius: 50%; border: 2px solid var(--massing);
+  background: rgba(23,17,12,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5l9 5-9 5z' fill='%23c19a55'/%3E%3C/svg%3E") center / 50% no-repeat;
+}
+.trailer__ram iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 44rem) { .media__par { grid-template-columns: 1fr; } }
+
+/* ---------- undersidornas rubrik ---------- */
+
+.sidrubrik { width: var(--matt); margin: 0 auto; padding: 4rem 0 2rem; }
+.sidrubrik h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 900; }
+.sidrubrik p { max-width: 40rem; color: var(--rok); margin: 1rem 0 0; }
+.sasongsval { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: 2rem; font-size: .95rem; }
+.sasongsval a { color: var(--rok); }
+.sasongsval a:hover { color: var(--massing); }
+
+/* ---------- lästa böcker ---------- */
+
+.sasong { width: var(--matt); margin: 0 auto; padding: 2rem 0 1rem; scroll-margin-top: 5rem; }
+.sasong__rubrik {
+  display: inline-block; margin-bottom: 1.5rem; padding: .3rem 1.2rem;
+  font-size: 1.4rem; font-style: italic; font-weight: 600; color: var(--humidor);
+  background: linear-gradient(180deg, #d9b46a, var(--massing) 50%, #9a7638);
+  border-radius: 2px; box-shadow: 0 2px 0 #5c4320, 0 6px 14px rgba(0,0,0,.5);
+}
+.bok {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr) 12rem; gap: 2rem; align-items: start;
+  padding: 2rem 0; border-top: 1px solid rgba(193,154,85,.2);
+  scroll-margin-top: 5rem;
+}
+.bok__omslag { box-shadow: 6px 8px 16px rgba(0,0,0,.6); }
+.bok__titel { font-size: 1.9rem; font-style: italic; }
+.bok__forf { margin: .2rem 0 .8rem; color: var(--massing); }
+.bok__omdome { margin: 0 0 1rem; max-width: 38rem; }
+.bok__betyg { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.polaroid--bok { width: 100%; margin-top: .5rem; }
+
+.stjarnor { display: flex; align-items: center; gap: .6rem; font-size: .95rem; color: var(--rok); }
+.stjarnor__rad {
+  position: relative; display: inline-block; width: 6.5rem; height: 1.2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z' fill='none' stroke='%238a6a35' stroke-width='1.5'/%3E%3C/svg%3E") left / 1.3rem repeat-x;
+}
+.stjarnor__fyllda {
+  position: absolute; inset: 0 auto 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z' fill='%23c19a55' stroke='%23c19a55' stroke-width='1.5'/%3E%3C/svg%3E") left / 1.3rem repeat-x;
+}
+.stjarnor--tom .stjarnor__text { font-style: italic; }
+
+.kommentarer { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .9rem; max-width: 38rem; }
+.kommentarer li { padding-left: 1rem; border-left: 2px solid var(--oxblod); }
+.kommentarer q { display: block; font-style: italic; }
+.kommentarer__namn { font-size: .9rem; color: var(--rok); }
+
+@media (max-width: 52rem) {
+  .bok { grid-template-columns: 7rem minmax(0, 1fr); }
+  .polaroid--bok { grid-column: 2; width: min(14rem, 100%); }
+}
+@media (max-width: 30rem) {
+  .bok { grid-template-columns: 1fr; }
+  .bok__omslag { width: 8rem; }
+  .polaroid--bok { grid-column: auto; }
+}
+
+/* ---------- medlemmar ---------- */
+
+.medlemslista { width: var(--matt); margin: 0 auto; display: grid; gap: 3rem; }
+.medlem {
+  display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; align-items: center;
+}
+.medlem__foto {
+  background: #f4efe4; padding: .7rem .7rem 2.6rem;
+  transform: rotate(var(--vrid, 0deg));
+  box-shadow: 0 14px 30px rgba(0,0,0,.6);
+}
+.medlem__foto img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.medlem__text h2 { font-size: 2.2rem; font-style: italic; }
+.medlem__roll { color: var(--massing); margin: .2rem 0 1rem; }
+.medlem__text p { max-width: 36rem; }
+.medlemmar__uppmaning {
+  width: var(--matt); margin: 4rem auto 5rem; padding: 1.5rem 0 0;
+  border-top: 1px solid rgba(193,154,85,.25);
+  font-family: var(--hand); font-size: 1.8rem; line-height: 1.2; color: var(--papper);
+}
+@media (max-width: 36rem) { .medlem { grid-template-columns: 1fr; } .medlem__foto { width: 13rem; } }
+
+/* ---------- ljusbordet (förstoring) ---------- */
+
+.ljusbord {
+  border: 0; padding: 0; background: transparent; max-width: min(92vw, 70rem); max-height: 92vh; overflow: visible;
+}
+.ljusbord::backdrop { background: rgba(10, 7, 5, .88); }
+.ljusbord figure { margin: 0; background: #f4efe4; padding: .8rem .8rem 0; box-shadow: 0 30px 80px #000; }
+.ljusbord img, .ljusbord video { max-height: 78vh; width: auto; margin: 0 auto; }
+.ljusbord figcaption { font-family: var(--hand); font-size: 1.8rem; color: #2b2b2b; text-align: center; padding: .4rem 0 .6rem; }
+.ljusbord__stang {
+  position: absolute; right: -.75rem; top: -.75rem; z-index: 1;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--massing);
+  background: var(--humidor); color: var(--papper); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+
+/* ---------- sidfot ---------- */
+
+.sidfot {
+  padding: 3rem 1.25rem 4rem; text-align: center; color: var(--rok); font-size: .95rem;
+  border-top: 6px double var(--massing-mork);
+  background: var(--mahogny);
+}
+.sidfot p { margin: .3rem 0; }
+.sidfot__skamt { font-style: italic; }
