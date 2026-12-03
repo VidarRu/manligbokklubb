@@ -26,7 +26,7 @@ test("alla refererade filer finns", () => {
   for (const b of KLUBBEN.bocker) filer.push(b.omslag, b.traffbild);
   for (const m of KLUBBEN.medlemmar) filer.push(m.bild);
   for (const p of KLUBBEN.bordet) filer.push(p.bild, p.video);
-  filer.push(KLUBBEN.media.lat, KLUBBEN.media.musikvideo.video, KLUBBEN.media.musikvideo.bild);
+  filer.push(KLUBBEN.media.lat);
   for (const f of filer.filter(Boolean)) assert.ok(fs.existsSync(path.join(rot, f)), `saknas: ${f}`);
 });
 

@@ -34,14 +34,9 @@ var KLUBBEN = {
     url: "https://forms.gle/TNbEHh5ta4wLaHeS8",
   },
 
-  // ----- HYMNEN, MUSIKVIDEON OCH TRAILERN ----------------------------------
+  // ----- HYMNEN OCH TRAILERN -----------------------------------------------
   media: {
     lat: "bilder/webb/ovrigt/boys-bookclub.mp3",
-    musikvideo: {
-      video: "bilder/webb/ovrigt/boys-bookclub.mp4",
-      bild: "bilder/webb/ovrigt/boys-bookclub-poster.jpg",
-      text: "Boys' Bookclub – musikvideon",
-    },
     trailerYoutubeId: "_3SHSb1z-Hs",
   },
 
@@ -67,7 +62,6 @@ var KLUBBEN = {
     { bild: "bilder/webb/traffar/dunner-kreuger-effekten.jpg", text: "Dunning-Kruger, ht 2022" },
     { bild: "bilder/webb/logga/manlig-bokklubb.jpg", text: "Chad reading" },
     { bild: "bilder/webb/traffar/sallskapet-for-ofrivilliga-drommare.jpg", text: "Drömmarna, vt 2023" },
-    { bild: "bilder/webb/ovrigt/boys-bookclub-poster.jpg", video: "bilder/webb/ovrigt/boys-bookclub.mp4", text: "Boys' Bookclub – musikvideon" },
     { bild: "bilder/webb/logga/affisch-nuvarande.jpg", text: "Svaret är JA." },
     { bild: "bilder/webb/traffar/starship-troopers.jpg", text: "Starship troopers. Givakt!" },
     { bild: "bilder/webb/ovrigt/affisch2.jpg", text: "Så går en träff till" },

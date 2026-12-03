@@ -372,8 +372,6 @@ main > section { padding: 5rem 0; }
 @keyframes snurra { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hymn__skiva.spelar { animation: none; } }
 
-.polaroid--hymn { width: min(11rem, 70%); margin: 2.25rem auto 0; }
-
 .trailer__fasad, .trailer__ram {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
   background: #000; overflow: hidden;

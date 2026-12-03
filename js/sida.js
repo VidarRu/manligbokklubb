@@ -205,7 +205,7 @@
     [[16, 40], [58, 26], [50, 72], [92, 40], [36, 22]].forEach(function (p, i) {
       bord.appendChild(el("span", { class: "ring", "aria-hidden": "true", style: "left:" + p[0] + "%;top:" + p[1] + "%;--storlek:" + (70 + slump(i + 20) * 50) + "px" }));
     });
-    var fack = [[16, 2], [44, 3], [60, 5], [73, 13], [3, 23], [20, 27], [61, 30], [80, 33],
+    var fack = [[16, 2], [44, 3], [60, 5], [73, 13], [3, 23], [20, 27], [80, 33],
       [6, 51], [24, 55], [60, 57], [41, 62], [2, 76], [73, 52]];
     poster.forEach(function (post, i) {
       var f = fack[i] || [5 + slump(i + 1) * 80, 5 + slump(i + 7) * 75];
@@ -237,10 +237,6 @@
       });
     } else if (skiva) {
       skiva.closest(".hymn").hidden = true;
-    }
-    var hymn = q(".hymn");
-    if (hymn && m.musikvideo && m.musikvideo.video) {
-      hymn.appendChild(polaroid(m.musikvideo, "polaroid--hymn", "--vrid:-4deg"));
     }
     var fasad = q(".trailer__fasad");
     if (fasad && m.trailerYoutubeId) {
