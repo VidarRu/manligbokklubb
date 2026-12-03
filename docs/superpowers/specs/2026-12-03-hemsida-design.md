@@ -13,13 +13,13 @@ mörk boaserad panel, mässing, varmt punktljus, persisk matta) och ha glimten i
 **Mål**
 - Vidar kan ändra nästa träff och säsongens böcker snabbt, i en enda fil, direkt på GitHub.
 - Alla lästa böcker visas med cirkelns text, omslag och, i förekommande fall, träffbilden.
-- Besökare kan sätta 1–5 stjärnor och skriva en kort kommentar per bok.
+- Medlemmar sätter 1–5 stjärnor och skriver kommentarer i ett Google Formulär; sidan visar dem.
 - Startsidan har stämning: mottot som slår ihop som en knytnävshälsning och ett
   slitet träbord med utspridda polaroidbilder.
 
 **Inte med nu**
 - Inloggning, medlemsregister, kalenderintegration.
-- Att GitHub importerar betygen (behövs inte, se Betyg).
+- Att sidan själv läser eller skickar betyg (Vidar ber Claude synka när han vill).
 
 **Det får inte bli**
 - Krångligt att uppdatera (då slutar det göras).
@@ -34,7 +34,8 @@ mörk boaserad panel, mässing, varmt punktljus, persisk matta) och ha glimten i
 3. WordPress/Wix – för låst för polaroidbordet och intron, och innehållet måste flyttas.
 
 **Betyg** – övervägt: Supabase (Vidars gratiskvot är slut), Giscus (kräver GitHub-konto,
-inga stjärnor), **Google Formulär** – valt av Vidar.
+inga stjärnor), Google Formulär som sidan läser direkt, och **Google Formulär + manuell synk** – valt av Vidar:
+formuläret länkas från sidan och WhatsApp, och när Vidar vill ber han Claude läsa in svaren och uppdatera sidan.
 
 ## Vad Vidar har bestämt
 
@@ -45,7 +46,9 @@ inga stjärnor), **Google Formulär** – valt av Vidar.
 - Lästa böcker: texten från Word-dokumentet, omslag och träffbild bredvid varje bok.
 - Medlemmar: bild och kort text per medlem (de flesta kommer in senare).
 - Låten (`bilder/ovrigt/Boys' Bookclub.mp3`) och trailern (https://youtu.be/_3SHSb1z-Hs) visas sida vid sida.
-- Betyg via Google Formulär; **alla som hittar sidan får betygsätta**.
+- Betyg via Google Formulär som länkas från sidan; **alla som har länken får betygsätta**.
+  Svaren förs in på sidan när Vidar ber om en synk.
+- Bordet är ett kollage av allt roligt och konstigt i `bilder/ovrigt/`, **videofilerna också**.
 - Färgtema från referensbilden; stil: humidor och whiskyrum, med humor.
 
 ## Design
@@ -57,8 +60,8 @@ lasta-bocker.html      Lästa böcker
 medlemmar.html         Medlemmar
 css/stil.css
 js/innehall.js         ← DET ENDA VIDAR BEHÖVER ÄNDRA (kommenterat på svenska)
-js/sida.js             ritar ut innehållet, intro, polaroider, ljusbord (lightbox)
-js/betyg.js            läser/skickar betyg
+js/betyg.js            betygen från formuläret (skrivs av Claude vid synk, Vidar behöver inte röra den)
+js/sida.js             ritar ut innehållet, intro, polaroider, ljusbord (lightbox), snittbetyg
 bilder/bokomslag/<slug>.jpg      hämtade omslag
 bilder/webb/...                  nerskalade kopior (originalen ligger kvar orörda)
 ```
@@ -69,8 +72,8 @@ Ett objekt `KLUBBEN` med:
 - `aktuellSasong`: `"Hösten 2026"` – startsidans lista "Säsongens böcker" visar böckerna med den säsongen.
 - `bocker`: lista `{ titel, forfattare, sasong, text, omslag, traffbild }` – alla 31 från dokumentet.
 - `medlemmar`: lista `{ namn, bild, text }`.
-- `betyg`: `{ formularUrl, falt: { bok, stjarnor, kommentar, namn }, svarCsvUrl }` – tomt tills formuläret finns;
-  då döljs betygsdelen snyggt i stället för att gå sönder.
+- `formular`: `{ url, bokFalt }` – länken till Google-formuläret (och fält-id:t för boken, så att länken
+  under varje bok kan förifylla titeln). Tomt = knappen döljs.
 
 Varje block har en kort kommentar med exempel ovanför. Startsidan räknar själv ut
 "om 5 dagar" / "i kväll!" och visar "Datum spikas snart" om datumet passerat.
@@ -83,31 +86,31 @@ Varje block har en kort kommentar med exempel ovanför. Startsidan räknar själ
 3. **Säsongens böcker:** omslag i rad med titel och författare.
 4. **Träbordet:** mörkt, repigt trä i CSS (gradienter + brusfilter) med kaffefläckar. Föremålen är
    egna SVG-illustrationer ovanifrån: kaffekopp, två snusdosor, askfat med cigarr och fimpar (lite rök),
-   whiskyglas med is. Ovanpå ligger ~10 polaroider snett utspridda: träffbilder och affischerna.
-   Hover lyfter en polaroid; klick öppnar den stort. På mobil blir bordet en smalare hög.
+   whiskyglas med is. Ovanpå ligger polaroider snett utspridda: ett urval träffbilder och allt i
+   `bilder/ovrigt/` (affischer, bakgrunder) samt **videofilerna som "levande polaroider"**: `lip_sync.mp4`
+   (3 s) loopar ljudlöst, `Boys' Bookclub.mp4` visar en stillbild med play-knapp och spelas med ljud i
+   ljusbordet vid klick. Hover lyfter en polaroid; klick öppnar den stort. På mobil blir bordet en smalare hög.
 5. **Låten och trailern:** en stilad ljudspelare ("Klubbens hymn") bredvid trailern. Trailern laddas
    från youtube-nocookie först när man klickar (ingen spårning innan dess).
 
 ### Lästa böcker
 Grupperat per säsong, nyast först. Varje bok: omslag, titel, författare, cirkelns text, träffbilden
-som en polaroid (de 9 som finns), snittbetyg med antal röster, de senaste kommentarerna,
-och ett litet formulär: stjärnor, kommentar, namn, "Skicka".
+som en polaroid (de 9 som finns), snittbetyg med antal röster, kommentarerna, och knappen
+"Sätt ditt betyg" som öppnar Google-formuläret med boken förifylld. Böcker utan betyg visar
+"Inga betyg än – var först".
 
 ### Medlemmar
 Kort i "visitkortsstil": foto, namn, text. Först `ledare.JPG` med platshållartext.
 Under: "Vill du synas här? Skicka en bild och tre rader till cirkelledaren."
 
-### Betyg (Google Formulär)
-- Vidar skapar ett formulär med fyra frågor: **Bok** (kort svar), **Betyg** (linjär skala 1–5),
-  **Kommentar** (stycke), **Namn** (kort svar). Ingen e-postinsamling.
-- Bok-fältet är fritext, så nya böcker kräver ingen ändring i formuläret; sidan fyller i titeln själv.
-- Skicka: sidan postar i bakgrunden till formulärets `formResponse`-adress (fält-id:n `entry.NNN`
-  tas från en förifylld länk). Visar "Tack! Syns om några minuter." Om det inte går: länk till formuläret.
-- Läsa: svarsarket publiceras som CSV ("Arkiv → Dela → Publicera på webben"). Sidan hämtar CSV:n
-  och räknar snitt per bok. Google cachar några minuter.
-- Moderering: Vidar raderar rader i arket.
-- Säkerhet: all text från arket sätts som text, aldrig som HTML. Riktig CSV-tolkning
-  (citattecken, kommatecken och radbrytningar i kommentarer).
+### Betyg (Google Formulär + synk)
+- Vidar skapar ett formulär: **Bok** (rullgardin med titlarna), **Betyg** (linjär skala 1–5),
+  **Kommentar** (stycke), **Namn** (kort svar). Ingen e-postinsamling. Svaren kopplas till ett Google-ark.
+- Länken delas i WhatsApp och finns på sidan (huvudknapp + per bok med boken förifylld).
+- **Synk:** Vidar säger "synka betygen". Claude läser arket via Google Sheets-kopplingen, skriver om
+  `js/betyg.js` (lista `{ bok, stjarnor, kommentar, namn, datum }`), committar och pushar. Titlar som inte
+  matchar en bok rapporteras i stället för att gissas.
+- Sidan räknar snitt och antal per bok. All text sätts som text, aldrig som HTML.
 
 ### Utseende
 - Färger från referensbilden: nästan svart bakgrund (#120e0b), mörk valnöt (#2a1d15), oxblodsläder (#5b2318),
@@ -125,6 +128,5 @@ Under: "Vill du synas här? Skicka en bild och tre rader till cirkelledaren."
 - **Nästa träff:** platshållaren är *Trofé*, 17 december 18:30. **Vidar fyller i rätt datum och plats.**
 - **Säsongen på startsidan:** Hösten 2026 (Kött, Trofé) tills Vidar lägger in våren 2027.
 - **Medlemmarna:** bara cirkelledaren med platshållartext tills fler skickar in.
-- `lip_sync.mp4` och `Boys' Bookclub.mp4` används inte nu.
 - **Publicering:** GitHub Pages (repot är publikt, gratis). Påslaget görs först när Vidar säger till.
-- **Kontroll:** skärmdumpar med Playwright i dator- och mobilbredd; ett litet test för CSV-tolken och betygsräkningen.
+- **Kontroll:** skärmdumpar med Playwright i dator- och mobilbredd; ett litet test för betygsräkningen och att alla bilder/omslag i `innehall.js` finns.
