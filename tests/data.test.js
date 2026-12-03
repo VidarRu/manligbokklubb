@@ -26,7 +26,7 @@ test("alla refererade filer finns", () => {
   for (const b of KLUBBEN.bocker) filer.push(b.omslag, b.traffbild);
   for (const m of KLUBBEN.medlemmar) filer.push(m.bild);
   for (const p of KLUBBEN.bordet) filer.push(p.bild, p.video);
-  filer.push(KLUBBEN.media.lat);
+  filer.push(KLUBBEN.media.lat, KLUBBEN.media.musikvideo.video, KLUBBEN.media.musikvideo.bild);
   for (const f of filer.filter(Boolean)) assert.ok(fs.existsSync(path.join(rot, f)), `saknas: ${f}`);
 });
 
@@ -38,6 +38,10 @@ test("aktuell säsong och nästa träff är rimliga", () => {
   assert.ok(KLUBBEN.bocker.some((b) => b.sasong === KLUBBEN.aktuellSasong));
   assert.match(KLUBBEN.nastaTraff.datum, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(KLUBBEN.nastaTraff.tid, /^\d{2}:\d{2}$/);
+});
+
+test("betygsformuläret är en riktig länk", () => {
+  assert.match(KLUBBEN.formular.url, /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
 });
 
 test("betyg är en lista", () => {

@@ -69,19 +69,11 @@
     return grupper.sort(function (a, b) { return sasongVarde(b.sasong) - sasongVarde(a.sasong); });
   }
 
-  function formularLank(formular, titel) {
-    if (!formular || !formular.url) return null;
-    if (!formular.bokFalt) return formular.url;
-    var sep = formular.url.indexOf("?") === -1 ? "?" : "&";
-    return formular.url + sep + "usp=pp_url&" + formular.bokFalt + "=" + encodeURIComponent(titel);
-  }
-
   var Logik = {
     slug: slug,
     nedrakning: nedrakning,
     betygFor: betygFor,
     grupperaPerSasong: grupperaPerSasong,
-    formularLank: formularLank,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = Logik;
   else rot.Logik = Logik;

@@ -29,17 +29,19 @@ var KLUBBEN = {
   aktuellSasong: "Hösten 2026",
 
   // ----- GOOGLE-FORMULÄRET FÖR BETYG ---------------------------------------
-  // url: länken till formuläret. Lämna "" så döljs betygsknapparna.
-  // bokFalt: t.ex. "entry.123456789" från en förifylld länk, så att boken
-  //          fylls i automatiskt. Lämna "" om du inte har det.
+  // Länken visas överst på sidan Lästa böcker. Lämna "" så döljs den.
   formular: {
-    url: "",
-    bokFalt: "",
+    url: "https://forms.gle/TNbEHh5ta4wLaHeS8",
   },
 
-  // ----- LÅTEN OCH TRAILERN ------------------------------------------------
+  // ----- HYMNEN, MUSIKVIDEON OCH TRAILERN ----------------------------------
   media: {
     lat: "bilder/webb/ovrigt/boys-bookclub.mp3",
+    musikvideo: {
+      video: "bilder/webb/ovrigt/boys-bookclub.mp4",
+      bild: "bilder/webb/ovrigt/boys-bookclub-poster.jpg",
+      text: "Boys' Bookclub – musikvideon",
+    },
     trailerYoutubeId: "_3SHSb1z-Hs",
   },
 

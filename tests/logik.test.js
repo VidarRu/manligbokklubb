@@ -47,13 +47,3 @@ test("grupperaPerSasong sorterar nyast först", () => {
   assert.deepEqual(g.map((x) => x.sasong), ["Hösten 2026", "Sommaren 2026", "Våren 2026", "Hösten 2025"]);
   assert.deepEqual(g[2].bocker.map((b) => b.titel), ["b1", "b4"]);
 });
-
-test("formularLank", () => {
-  assert.equal(L.formularLank({ url: "" }, "Kött"), null);
-  assert.equal(L.formularLank(undefined, "Kött"), null);
-  assert.equal(L.formularLank({ url: "https://forms.gle/x" }, "Kött"), "https://forms.gle/x");
-  assert.equal(
-    L.formularLank({ url: "https://docs.google.com/forms/d/e/ABC/viewform", bokFalt: "entry.123" }, "Ett paraply för denna dag"),
-    "https://docs.google.com/forms/d/e/ABC/viewform?usp=pp_url&entry.123=Ett%20paraply%20f%C3%B6r%20denna%20dag"
-  );
-});

@@ -23,12 +23,12 @@ Tre regler: text står inom "citattecken", varje block slutar med kommatecken, o
 
 ## Betyg
 
-1. Lägg länken till Google-formuläret i `formular.url` i `js/innehall.js`. Då dyker knappen
-   "Sätt ditt betyg" upp under varje bok.
-2. Vill du att boken fylls i automatiskt: ta en förifylld länk från formuläret och skriv in
-   fält-id:t (till exempel `entry.123456789`) i `formular.bokFalt`.
-3. När du vill visa nya betyg på sidan: be Claude **"synka betygen"**. Claude läser svarsarket
-   och skriver om `js/betyg.js`.
+Länken till Google-formuläret står i `formular.url` i `js/innehall.js` och visas överst på
+sidan Lästa böcker. När du vill visa nya betyg på sidan: be Claude **"synka betygen"**.
+Claude läser svaren och skriver om `js/betyg.js`.
+
+Ny bok i formuläret? Lägg till en stjärnfråga och en kommentarsfråga med samma upplägg som de andra:
+`Titel – Författare (säsong)` och `Kommentar om Titel`.
 
 ## Nya bilder
 

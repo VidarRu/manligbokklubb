@@ -372,6 +372,8 @@ main > section { padding: 5rem 0; }
 @keyframes snurra { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hymn__skiva.spelar { animation: none; } }
 
+.polaroid--hymn { width: min(11rem, 70%); margin: 2.25rem auto 0; }
+
 .trailer__fasad, .trailer__ram {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
   background: #000; overflow: hidden;
@@ -393,6 +395,12 @@ main > section { padding: 5rem 0; }
 .sidrubrik { width: var(--matt); margin: 0 auto; padding: 4rem 0 2rem; }
 .sidrubrik h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 900; }
 .sidrubrik p { max-width: 40rem; color: var(--rok); margin: 1rem 0 0; }
+.sidrubrik__betyg {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
+  max-width: 44rem; margin-top: 2rem; padding: 1.25rem 1.5rem;
+  background: rgba(107, 42, 28, .25); border: 1px solid rgba(193,154,85,.35); border-left: 4px solid var(--massing);
+}
+.sidrubrik .sidrubrik__betyg p { flex: 1 1 18rem; margin: 0; color: var(--papper); }
 .sasongsval { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: 2rem; font-size: .95rem; }
 .sasongsval a { color: var(--rok); }
 .sasongsval a:hover { color: var(--massing); }

@@ -91,10 +91,10 @@
       el("span", { class: "stjarnor__text", text: text }));
   }
 
-  function betygsknapp(titel, text) {
-    var lank = titel ? L.formularLank(K.formular, titel) : (K.formular && K.formular.url) || null;
+  function betygsknapp(text) {
+    var lank = K.formular && K.formular.url;
     if (!lank) return null;
-    return el("a", { class: "knapp", href: lank, target: "_blank", rel: "noopener", text: text || "Sätt ditt betyg" });
+    return el("a", { class: "knapp", href: lank, target: "_blank", rel: "noopener", text: text });
   }
 
   /* ---------- ljusbordet ---------- */
@@ -163,8 +163,7 @@
         el("span", { class: "traff__titel", text: t.bok || "Boken meddelas" }),
         bok ? el("span", { class: "traff__forf", text: bok.forfattare }) : null),
       t.plats ? el("p", { class: "traff__plats", text: t.plats }) : null,
-      ned.dagar !== null ? el("p", { class: "traff__nedrakning", text: ned.text }) : null,
-      betygsknapp(t.bok, "Läst den? Sätt ditt betyg"));
+      ned.dagar !== null ? el("p", { class: "traff__nedrakning", text: ned.text }) : null);
     yta.replaceChildren();
     if (bok) yta.appendChild(omslag(bok, "traff__omslag"));
     yta.appendChild(info);
@@ -239,6 +238,10 @@
     } else if (skiva) {
       skiva.closest(".hymn").hidden = true;
     }
+    var hymn = q(".hymn");
+    if (hymn && m.musikvideo && m.musikvideo.video) {
+      hymn.appendChild(polaroid(m.musikvideo, "polaroid--hymn", "--vrid:-4deg"));
+    }
     var fasad = q(".trailer__fasad");
     if (fasad && m.trailerYoutubeId) {
       fasad.addEventListener("click", function () {
@@ -262,9 +265,13 @@
     if (!yta) return;
     var val = q(".sasongsval");
     var topp = q(".sidrubrik__betyg");
-    var allmanLank = betygsknapp(null, "Öppna betygsformuläret");
-    if (topp && allmanLank) topp.appendChild(allmanLank);
-    else if (topp) topp.remove();
+    var allmanLank = betygsknapp("Sätt betyg i formuläret");
+    if (topp && allmanLank) {
+      topp.appendChild(el("p", { text: "Har du läst någon av böckerna? Ge den stjärnor och skriv vad du tyckte. Betygen dyker upp här under böckerna." }));
+      topp.appendChild(allmanLank);
+    } else if (topp) {
+      topp.remove();
+    }
 
     L.grupperaPerSasong(K.bocker).forEach(function (grupp) {
       var id = L.slug(grupp.sasong);
@@ -286,7 +293,7 @@
             el("h3", { class: "bok__titel", text: bok.titel }),
             el("p", { class: "bok__forf", text: bok.forfattare }),
             el("p", { class: "bok__omdome", text: bok.text }),
-            el("div", { class: "bok__betyg" }, stjarnor(b.snitt, b.antal), betygsknapp(bok.titel)),
+            el("div", { class: "bok__betyg" }, stjarnor(b.snitt, b.antal)),
             kommentarer),
           bok.traffbild
             ? polaroid({ bild: bok.traffbild, text: "Träffen, " + grupp.sasong.toLowerCase() }, "polaroid--bok",
